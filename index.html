@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1930" />
+    <meta name="description" content="Convite digital de 15 anos da Maria Eduarda — 13 de março de 2027." />
+    <title>Maria Eduarda — 15 anos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient--one" aria-hidden="true"></div>
+    <div class="ambient ambient--two" aria-hidden="true"></div>
+
+    <!-- Flash de luz suave para a transição entre o vídeo e a página -->
+    <div class="light-flash" id="lightFlash" aria-hidden="true"></div>
+
+    <main>
+      <!-- CAPA: Imagem estática inicial -> ao clicar, toca video_1.mp4 -->
+      <section class="cover" id="cover" aria-label="Capa do convite">
+        <div class="cover__topline">
+          <span>Convite digital</span>
+          <span>13 · 03 · 2027</span>
+        </div>
+
+        <button class="cover__stage" id="openInvite" type="button" aria-expanded="false" aria-label="Abrir convite de 15 anos de Maria Eduarda">
+          <img
+            class="cover__image"
+            id="coverImage"
+            src="envelope-azul.jpg"
+            alt="Envelope azul marinho com selo prateado 15 — Clique para abrir"
+          />
+
+          <video
+            class="cover__video"
+            id="openingVideo"
+            playsinline
+            webkit-playsinline
+            muted
+            preload="auto"
+            poster="envelope-azul.jpg"
+            hidden
+          >
+            <source src="video_1.mp4" type="video/mp4" />
+          </video>
+
+          <span class="cover__glow" aria-hidden="true"></span>
+
+          <span class="cover__cta">
+            <span>Toque para abrir</span>
+            <span class="arrow">↗</span>
+          </span>
+        </button>
+
+        <div class="cover__footer">
+          <span>Com carinho,</span>
+          <strong>Maria Eduarda &amp; família</strong>
+        </div>
+      </section>
+
+      <!-- CONTEÚDO PRINCIPAL DO CONVITE -->
+      <section class="invite" id="invite" hidden>
+        <header class="site-header">
+          <a class="wordmark" href="#top" aria-label="Voltar ao topo">
+            <span class="wordmark__mark">M</span>
+            <span>maria eduarda <em>15</em></span>
+          </a>
+          <a class="header-link" href="#rsvp">Confirmar presença <span>↗</span></a>
+        </header>
+
+        <div class="invite__content" id="top">
+          <section class="hero reveal">
+            <div class="hero__eyebrow">
+              <span class="line"></span>
+              <span>save the date</span>
+              <span class="line"></span>
+            </div>
+            <p class="hero__date">13 <span>/</span> 03 <span>/</span> 2027</p>
+            <h2>Maria<br />Eduarda<br /><em>faz 15.</em></h2>
+            <p class="hero__lead">
+              Uma noite sob o céu azul marinho, feita de sonhos, brilho e tudo o que faz o coração bater mais forte.
+            </p>
+            <a class="scroll-cue" href="#details">
+              <span class="scroll-cue__dot"></span>
+              <span>deslize para descobrir</span>
+            </a>
+          </section>
+
+          <section class="countdown-section reveal" id="details">
+            <div class="section-kicker"><span>01</span><span>contagem regressiva</span></div>
+            <h3>O grande dia<br /><em>está chegando.</em></h3>
+            <div class="countdown" id="countdown" aria-label="Contagem regressiva">
+              <div class="countdown__item"><strong data-unit="days">00</strong><span>dias</span></div>
+              <div class="countdown__separator">:</div>
+              <div class="countdown__item"><strong data-unit="hours">00</strong><span>horas</span></div>
+              <div class="countdown__separator">:</div>
+              <div class="countdown__item"><strong data-unit="minutes">00</strong><span>min</span></div>
+              <div class="countdown__separator">:</div>
+              <div class="countdown__item"><strong data-unit="seconds">00</strong><span>seg</span></div>
+            </div>
+          </section>
+
+          <section class="details-section reveal">
+            <div class="section-kicker"><span>02</span><span>anote na agenda</span></div>
+            <div class="details-grid">
+              <article class="detail-card detail-card--highlight">
+                <span class="detail-card__number">01</span>
+                <div>
+                  <span class="detail-card__label">sábado</span>
+                  <strong>13 março</strong>
+                  <span class="detail-card__sub">2027</span>
+                </div>
+              </article>
+              <article class="detail-card">
+                <span class="detail-card__number">02</span>
+                <div>
+                  <span class="detail-card__label">a partir das</span>
+                  <strong>19h30</strong>
+                  <span class="detail-card__sub">recepção às 19h</span>
+                </div>
+              </article>
+            </div>
+            <div class="event-flow">
+              <div class="event-flow__item">
+                <span class="event-flow__time">19h30</span>
+                <span class="event-flow__dot"></span>
+                <div>
+                  <strong>Cerimônia</strong>
+                  <span>A chegada da nossa estrela</span>
+                </div>
+              </div>
+              <div class="event-flow__item">
+                <span class="event-flow__time">20h30</span>
+                <span class="event-flow__dot"></span>
+                <div>
+                  <strong>Festa</strong>
+                  <span>Jantar, dança e celebração</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="message-section reveal">
+            <div class="message-card">
+              <span class="message-card__quote">“</span>
+              <p>
+                Quinze anos são o começo de uma nova história. Quero você comigo para escrever o primeiro capítulo dessa noite tão especial.
+              </p>
+              <span class="message-card__signature">com carinho, Maria Eduarda</span>
+            </div>
+          </section>
+
+          <section class="location-section reveal">
+            <div class="section-kicker"><span>03</span><span>onde acontece</span></div>
+            <div class="location-intro">
+              <h3>Morada de<br /><em>Laranjeiras</em></h3>
+              <p>
+                Av. Copacabana, 34<br />
+                Morada de Laranjeiras<br />
+                Serra — ES, 29166-820
+              </p>
+            </div>
+            <div class="map-card" aria-label="Mapa ilustrativo da localização do evento">
+              <div class="map-card__grid"></div>
+              <span class="map-label map-label--top">AV. COPACABANA</span>
+              <span class="map-label map-label--side">SERRA — ES</span>
+              <span class="map-route"></span>
+              <span class="map-pin"><span></span></span>
+              <span class="map-place">N° 34 · LARANJEIRAS</span>
+            </div>
+            <a
+              class="outline-button"
+              href="https://www.google.com/maps/search/?api=1&query=Av.+Copacabana,+34+-+Morada+de+Laranjeiras,+Serra+-+ES,+29166-820,+Brasil"
+              target="_blank"
+              rel="noreferrer"
+            >
+              abrir no mapa <span>↗</span>
+            </a>
+          </section>
+
+          <section class="rsvp-section reveal" id="rsvp">
+            <div class="section-kicker"><span>04</span><span>vem celebrar comigo?</span></div>
+            <h3>Confirme sua<br /><em>presença.</em></h3>
+            <p class="rsvp__lead">Sua resposta ajuda a deixar tudo ainda mais especial.</p>
+            <form class="rsvp-form" id="rsvpForm">
+              <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+
+              <label for="guestName">Seu nome completo</label>
+              <input id="guestName" name="guestName" type="text" placeholder="Como devemos te chamar?" autocomplete="name" required />
+
+              <label for="attendance">Você vem?</label>
+              <div class="select-wrap">
+                <select id="attendance" name="attendance" required>
+                  <option value="" disabled selected>Selecione uma opção</option>
+                  <option value="Sim">Sim, estarei lá!</option>
+                  <option value="Não">Não poderei comparecer</option>
+                </select>
+                <span>⌄</span>
+              </div>
+
+              <label for="guests">Acompanhantes (além de você)</label>
+              <input id="guests" name="guests" type="number" min="0" max="10" value="0" />
+
+              <label for="notes">Observações (opcional)</label>
+              <input id="notes" name="notes" type="text" placeholder="Ex.: restrição alimentar, alergia..." />
+
+              <button class="primary-button" type="submit">enviar confirmação <span>↗</span></button>
+            </form>
+            <div class="rsvp-feedback" id="rsvpFeedback" role="status" aria-live="polite" hidden></div>
+          </section>
+        </div>
+
+        <footer class="site-footer">
+          <span class="wordmark__mark">M</span>
+          <p>Uma noite para guardar<br /><em>na memória.</em></p>
+          <span class="footer-year">13.03.27</span>
+        </footer>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
