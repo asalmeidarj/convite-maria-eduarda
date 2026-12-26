@@ -7,6 +7,7 @@ const APPS_SCRIPT_URL = '';
 const cover = document.querySelector('#cover');
 const openingVideo = document.querySelector('#openingVideo');
 const skipIntroButton = document.querySelector('#skipIntro');
+const soundToggle = document.querySelector('#soundToggle');
 const lightFlash = document.querySelector('#lightFlash');
 const invite = document.querySelector('#invite');
 const countdown = document.querySelector('#countdown');
@@ -42,6 +43,34 @@ function revealInvitePage() {
   }, 520);
 }
 
+function scheduleSafety() {
+  if (hasRevealedInvite || !openingVideo) return;
+  const durationMs =
+    Number.isFinite(openingVideo.duration) && openingVideo.duration > 0
+      ? openingVideo.duration * 1000
+      : 6500;
+  window.clearTimeout(safetyTimer);
+  safetyTimer = window.setTimeout(revealInvitePage, durationMs + 2000);
+}
+
+function tryPlayVideo() {
+  if (!openingVideo || hasRevealedInvite) return;
+  openingVideo.muted = true;
+  openingVideo.playsInline = true;
+  const playPromise = openingVideo.play();
+  if (playPromise && typeof playPromise.then === 'function') {
+    playPromise
+      .then(scheduleSafety)
+      .catch(() => {
+        // Não pula imediatamente para a página no iPhone se o autoplay for bloqueado.
+        // Mantém a tela de abertura e tenta novamente no primeiro toque do usuário.
+        scheduleSafety();
+      });
+  } else {
+    scheduleSafety();
+  }
+}
+
 function startOpeningVideo() {
   if (!openingVideo) {
     revealInvitePage();
@@ -64,31 +93,45 @@ function startOpeningVideo() {
 
   openingVideo.addEventListener('timeupdate', onTimeUpdate);
   openingVideo.addEventListener('ended', onEnded, { once: true });
+  openingVideo.addEventListener('loadedmetadata', scheduleSafety, { once: true });
+  openingVideo.addEventListener('canplay', () => {
+    if (!hasRevealedInvite && openingVideo.paused) {
+      tryPlayVideo();
+    }
+  }, { once: true });
   openingVideo.addEventListener('error', () => {
     openingVideo.removeEventListener('timeupdate', onTimeUpdate);
     revealInvitePage();
   }, { once: true });
 
-  const scheduleSafety = () => {
-    const durationMs =
-      Number.isFinite(openingVideo.duration) && openingVideo.duration > 0
-        ? openingVideo.duration * 1000
-        : 5200;
-    safetyTimer = window.setTimeout(revealInvitePage, durationMs + 1200);
+  // No iPhone (ex.: Modo de Baixo Consumo), permite iniciar/destravar no primeiro toque
+  const onFirstTouch = () => {
+    if (!hasRevealedInvite && openingVideo.paused) {
+      tryPlayVideo();
+    }
   };
+  document.addEventListener('touchstart', onFirstTouch, { passive: true, once: true });
+  document.addEventListener('click', onFirstTouch, { once: true });
 
-  const playPromise = openingVideo.play();
-  if (playPromise && typeof playPromise.then === 'function') {
-    playPromise
-      .then(scheduleSafety)
-      .catch(() => {
-        openingVideo.removeEventListener('timeupdate', onTimeUpdate);
-        revealInvitePage();
-      });
-  } else {
-    scheduleSafety();
-  }
+  tryPlayVideo();
 }
+
+// Botão opcional de som (se existir #soundToggle no HTML)
+soundToggle?.addEventListener('click', async (event) => {
+  event.stopPropagation();
+  if (!openingVideo) return;
+  openingVideo.muted = false;
+  openingVideo.volume = 1;
+  try {
+    await openingVideo.play();
+    soundToggle.textContent = 'som ligado';
+    soundToggle.setAttribute('aria-pressed', 'true');
+  } catch {
+    openingVideo.muted = true;
+    soundToggle.textContent = 'ativar som';
+    soundToggle.setAttribute('aria-pressed', 'false');
+  }
+});
 
 function updateCountdown() {
   const remaining = Math.max(0, EVENT_DATE.getTime() - Date.now());
