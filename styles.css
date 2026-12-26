@@ -55,11 +55,17 @@ body::before {
   z-index: 100;
   pointer-events: none;
   opacity: 0;
+  visibility: hidden;
   background: radial-gradient(circle at 50% 52%, #ffffff 0%, #fff6e6 42%, #eef4fc 100%);
-  transition: opacity .75s cubic-bezier(.4, 0, .2, 1);
+  transition: opacity .75s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .75s;
 }
 .light-flash.is-active {
   opacity: 1;
+  visibility: visible;
+  transition: opacity .75s cubic-bezier(.4, 0, .2, 1), visibility 0s linear 0s;
+}
+.light-flash.is-done {
+  display: none !important;
 }
 
 /* =========================

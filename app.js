@@ -23,6 +23,11 @@ function revealInvitePage() {
   hasRevealedInvite = true;
   if (safetyTimer) window.clearTimeout(safetyTimer);
 
+  if (openingVideo) {
+    openingVideo.pause();
+  }
+
+  lightFlash?.classList.remove('is-done');
   lightFlash?.classList.add('is-active');
   cover?.classList.add('is-fading-out');
 
@@ -34,7 +39,14 @@ function revealInvitePage() {
     }
 
     window.setTimeout(() => {
-      lightFlash?.classList.remove('is-active');
+      if (!lightFlash) return;
+      lightFlash.classList.remove('is-active');
+
+      window.setTimeout(() => {
+        lightFlash.classList.add('is-done');
+        lightFlash.hidden = true;
+        lightFlash.remove();
+      }, 800);
     }, 140);
 
     document.querySelectorAll('.reveal').forEach((element, index) => {
