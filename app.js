@@ -5,31 +5,35 @@ const EVENT_DATE = new Date('2027-03-13T19:30:00-03:00');
 const APPS_SCRIPT_URL = '';
 
 const cover = document.querySelector('#cover');
-const openInviteButton = document.querySelector('#openInvite');
 const openingVideo = document.querySelector('#openingVideo');
+const skipIntroButton = document.querySelector('#skipIntro');
 const lightFlash = document.querySelector('#lightFlash');
 const invite = document.querySelector('#invite');
 const countdown = document.querySelector('#countdown');
 const rsvpForm = document.querySelector('#rsvpForm');
 const rsvpFeedback = document.querySelector('#rsvpFeedback');
 
-let isTransitioning = false;
 let hasRevealedInvite = false;
 let flashStarted = false;
+let safetyTimer = null;
 
 function revealInvitePage() {
   if (hasRevealedInvite) return;
   hasRevealedInvite = true;
+  if (safetyTimer) window.clearTimeout(safetyTimer);
 
-  lightFlash.classList.add('is-active');
+  lightFlash?.classList.add('is-active');
+  cover?.classList.add('is-fading-out');
 
   window.setTimeout(() => {
-    cover.hidden = true;
-    invite.hidden = false;
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (cover) cover.hidden = true;
+    if (invite) {
+      invite.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
 
     window.setTimeout(() => {
-      lightFlash.classList.remove('is-active');
+      lightFlash?.classList.remove('is-active');
     }, 140);
 
     document.querySelectorAll('.reveal').forEach((element, index) => {
@@ -38,32 +42,18 @@ function revealInvitePage() {
   }, 520);
 }
 
-function runFallbackLightTransition() {
-  cover.classList.remove('is-playing');
-  cover.classList.add('is-fallback-opening');
-  if (openingVideo) openingVideo.hidden = true;
-  window.setTimeout(revealInvitePage, 780);
-}
-
-function openInvite() {
-  if (isTransitioning) return;
-  isTransitioning = true;
-  openInviteButton.setAttribute('aria-expanded', 'true');
-
+function startOpeningVideo() {
   if (!openingVideo) {
-    runFallbackLightTransition();
+    revealInvitePage();
     return;
   }
 
-  openingVideo.hidden = false;
-  openingVideo.currentTime = 0;
-
   const onTimeUpdate = () => {
     if (flashStarted || !Number.isFinite(openingVideo.duration) || openingVideo.duration <= 0) return;
-    // Nos últimos ~0.85s do vídeo (quando a luz já tomou a tela), inicia o clarão suave
+    // Nos últimos ~0.85s do vídeo, inicia o clarão suave para o fade
     if (openingVideo.currentTime >= openingVideo.duration - 0.85) {
       flashStarted = true;
-      lightFlash.classList.add('is-active');
+      lightFlash?.classList.add('is-active');
     }
   };
 
@@ -76,24 +66,27 @@ function openInvite() {
   openingVideo.addEventListener('ended', onEnded, { once: true });
   openingVideo.addEventListener('error', () => {
     openingVideo.removeEventListener('timeupdate', onTimeUpdate);
-    runFallbackLightTransition();
+    revealInvitePage();
   }, { once: true });
+
+  const scheduleSafety = () => {
+    const durationMs =
+      Number.isFinite(openingVideo.duration) && openingVideo.duration > 0
+        ? openingVideo.duration * 1000
+        : 5200;
+    safetyTimer = window.setTimeout(revealInvitePage, durationMs + 1200);
+  };
 
   const playPromise = openingVideo.play();
   if (playPromise && typeof playPromise.then === 'function') {
     playPromise
-      .then(() => {
-        cover.classList.add('is-playing');
-        // Segurança caso algum navegador não dispare 'ended' em vídeos curtos
-        const safetyMs = (Number.isFinite(openingVideo.duration) ? openingVideo.duration * 1000 : 5200) + 1200;
-        window.setTimeout(revealInvitePage, safetyMs);
-      })
+      .then(scheduleSafety)
       .catch(() => {
         openingVideo.removeEventListener('timeupdate', onTimeUpdate);
-        runFallbackLightTransition();
+        revealInvitePage();
       });
   } else {
-    cover.classList.add('is-playing');
+    scheduleSafety();
   }
 }
 
@@ -159,7 +152,7 @@ async function handleRsvp(event) {
   submitButton.textContent = 'confirmação enviada ✓';
 }
 
-openInviteButton.addEventListener('click', openInvite);
+skipIntroButton?.addEventListener('click', revealInvitePage);
 rsvpForm.addEventListener('submit', handleRsvp);
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
@@ -174,3 +167,9 @@ const observer = new IntersectionObserver(
 );
 
 document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startOpeningVideo, { once: true });
+} else {
+  startOpeningVideo();
+}

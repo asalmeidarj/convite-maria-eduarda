@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b1930" />
     <meta name="description" content="Convite digital de 15 anos da Maria Eduarda — 13 de março de 2027." />
-    <meta name="color-scheme" content="light">
+    <meta name="color-scheme" content="light" />
     <title>Maria Eduarda — 15 anos</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,46 +20,24 @@
     <div class="light-flash" id="lightFlash" aria-hidden="true"></div>
 
     <main>
-      <!-- CAPA: Imagem estática inicial -> ao clicar, toca video_1.mp4 -->
-      <section class="cover" id="cover" aria-label="Capa do convite">
-        <div class="cover__topline">
-          <span>Convite digital</span>
-          <span>13 · 03 · 2027</span>
-        </div>
+      <!-- ABERTURA: Vídeo fullscreen automático ao carregar -->
+      <section class="intro-fullscreen" id="cover" aria-label="Abertura do convite">
+        <video
+          class="intro-fullscreen__video"
+          id="openingVideo"
+          autoplay
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          poster="envelope-azul.jpg"
+        >
+          <source src="video_1.mp4" type="video/mp4" />
+        </video>
 
-        <button class="cover__stage" id="openInvite" type="button" aria-expanded="false" aria-label="Abrir convite de 15 anos de Maria Eduarda">
-          <img
-            class="cover__image"
-            id="coverImage"
-            src="envelope-azul.jpg"
-            alt="Envelope azul marinho com selo prateado 15 — Clique para abrir"
-          />
-
-          <video
-            class="cover__video"
-            id="openingVideo"
-            playsinline
-            webkit-playsinline
-            muted
-            preload="auto"
-            poster="envelope-azul.jpg"
-            hidden
-          >
-            <source src="video_1.mp4" type="video/mp4" />
-          </video>
-
-          <span class="cover__glow" aria-hidden="true"></span>
-
-          <span class="cover__cta">
-            <span>Toque para abrir</span>
-            <span class="arrow">↗</span>
-          </span>
+        <button class="skip-intro" id="skipIntro" type="button">
+          pular abertura <span class="arrow">↗</span>
         </button>
-
-        <div class="cover__footer">
-          <span>Com carinho,</span>
-          <strong>Maria Eduarda &amp; família</strong>
-        </div>
       </section>
 
       <!-- CONTEÚDO PRINCIPAL DO CONVITE -->
