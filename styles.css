@@ -111,12 +111,43 @@ body::before {
 .skip-intro:hover {
   background: rgba(15, 37, 68, .92);
 }
+
+.sound-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 22px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 212, 227, .45);
+  background: rgba(8, 21, 40, .72);
+  backdrop-filter: blur(8px);
+  color: #f3f6fa;
+  font: 10px var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity .3s ease, background .25s ease;
+}
+.sound-toggle:hover {
+  background: rgba(15, 37, 68, .92);
+}
+.sound-toggle[aria-pressed="true"] {
+  background: rgba(243, 246, 250, .92);
+  color: var(--navy-deep);
+  border-color: #ffffff;
+}
 .intro-fullscreen.is-fading-out .skip-intro {
   opacity: 0;
   pointer-events: none;
 }
 .arrow { display: inline-block; font-size: 14px; transition: transform .2s ease; }
 .skip-intro:hover .arrow { transform: translate(2px, -2px); }
+
+
 
 /* =========================
    PÁGINA PRINCIPAL DO CONVITE
