@@ -10,7 +10,19 @@ const skipIntroButton = document.querySelector('#skipIntro');
 const soundToggle = document.querySelector('#soundToggle');
 const lightFlash = document.querySelector('#lightFlash');
 const invite = document.querySelector('#invite');
-const countdown = document.querySelector('#countdown');
+const countdownText = document.querySelector('[data-countdown-text]');
+
+const menuToggle = document.querySelector('#menuToggle');
+const navDrawer = document.querySelector('#navDrawer');
+const closeDrawer = document.querySelector('#closeDrawer');
+const drawerOpenRsvp = document.querySelector('#drawerOpenRsvp');
+
+const rsvpModal = document.querySelector('#rsvpModal');
+const closeRsvpModal = document.querySelector('#closeRsvpModal');
+const openRsvpTop = document.querySelector('#openRsvpTop');
+const openRsvpCard = document.querySelector('#openRsvpCard');
+const openRsvpFooter = document.querySelector('#openRsvpFooter');
+
 const rsvpForm = document.querySelector('#rsvpForm');
 const rsvpFeedback = document.querySelector('#rsvpFeedback');
 
@@ -48,10 +60,6 @@ function revealInvitePage() {
         lightFlash.remove();
       }, 800);
     }, 140);
-
-    document.querySelectorAll('.reveal').forEach((element, index) => {
-      window.setTimeout(() => element.classList.add('is-visible'), 90 * index);
-    });
   }, 520);
 }
 
@@ -146,17 +154,30 @@ soundToggle?.addEventListener('click', async (event) => {
 });
 
 function updateCountdown() {
+  if (!countdownText) return;
   const remaining = Math.max(0, EVENT_DATE.getTime() - Date.now());
   const days = Math.floor(remaining / 86400000);
   const hours = Math.floor((remaining / 3600000) % 24);
   const minutes = Math.floor((remaining / 60000) % 60);
-  const seconds = Math.floor((remaining / 1000) % 60);
-  const values = { days, hours, minutes, seconds };
 
-  Object.entries(values).forEach(([unit, value]) => {
-    const target = countdown?.querySelector(`[data-unit="${unit}"]`);
-    if (target) target.textContent = String(value).padStart(2, '0');
-  });
+  const dd = String(days).padStart(2, '0');
+  const hh = String(hours).padStart(2, '0');
+  const mm = String(minutes).padStart(2, '0');
+  countdownText.textContent = `${dd} dias • ${hh}h • ${mm}m`;
+}
+
+function setDrawerOpen(open) {
+  if (!navDrawer) return;
+  navDrawer.hidden = !open;
+  menuToggle?.setAttribute('aria-expanded', String(open));
+}
+
+function setRsvpModalOpen(open) {
+  if (!rsvpModal) return;
+  rsvpModal.hidden = !open;
+  if (open) {
+    window.setTimeout(() => document.querySelector('#guestName')?.focus(), 40);
+  }
 }
 
 async function handleRsvp(event) {
@@ -195,7 +216,7 @@ async function handleRsvp(event) {
       rsvpFeedback.hidden = false;
       rsvpFeedback.innerHTML = '<strong>Ops!</strong> Não foi possível enviar agora. Tente novamente em instantes.';
       submitButton.disabled = false;
-      submitButton.innerHTML = 'enviar confirmação <span>↗</span>';
+      submitButton.textContent = 'Enviar confirmação';
       return;
     }
   }
@@ -208,20 +229,40 @@ async function handleRsvp(event) {
 }
 
 skipIntroButton?.addEventListener('click', revealInvitePage);
-rsvpForm.addEventListener('submit', handleRsvp);
+
+menuToggle?.addEventListener('click', () => setDrawerOpen(true));
+closeDrawer?.addEventListener('click', () => setDrawerOpen(false));
+navDrawer?.addEventListener('click', (event) => {
+  if (event.target === navDrawer) setDrawerOpen(false);
+});
+navDrawer?.querySelectorAll('[data-close-drawer]').forEach((el) => {
+  el.addEventListener('click', () => setDrawerOpen(false));
+});
+
+drawerOpenRsvp?.addEventListener('click', () => {
+  setDrawerOpen(false);
+  setRsvpModalOpen(true);
+});
+
+[openRsvpTop, openRsvpCard, openRsvpFooter].forEach((btn) => {
+  btn?.addEventListener('click', () => setRsvpModalOpen(true));
+});
+
+closeRsvpModal?.addEventListener('click', () => setRsvpModalOpen(false));
+rsvpModal?.addEventListener('click', (event) => {
+  if (event.target === rsvpModal) setRsvpModalOpen(false);
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    setDrawerOpen(false);
+    setRsvpModalOpen(false);
+  }
+});
+
+rsvpForm?.addEventListener('submit', handleRsvp);
 updateCountdown();
-window.setInterval(updateCountdown, 1000);
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) entry.target.classList.add('is-visible');
-    });
-  },
-  { threshold: 0.12 }
-);
-
-document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+window.setInterval(updateCountdown, 30000);
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', startOpeningVideo, { once: true });
