@@ -228,18 +228,19 @@ a {
   display: block;
   margin: 0 auto;
   pointer-events: none;
-  mix-blend-mode: screen;
   object-fit: contain;
+  /* Mantenha mix-blend-mode: screen apenas se o .jpg tiver fundo preto e não sumir no iPhone */
+  mix-blend-mode: screen;
 }
 
 .divider-img--top {
-  width: clamp(175px, 52vw, 240px);
+  width: clamp(120px, 38vw, 175px);
   height: auto;
-  margin-top: clamp(4px, 1vh, 10px);
+  margin-top: clamp(2px, 0.7vh, 6px);
 }
 
 .divider-img--down {
-  width: clamp(160px, 46vw, 215px);
+  width: clamp(115px, 35vw, 160px);
   height: auto;
   margin-top: 2px;
 }
@@ -363,7 +364,7 @@ a {
 .hero__script {
   margin: clamp(1px, 0.5vh, 6px) 0 0;
   font-family: var(--font-script);
-  font-size: clamp(44px, 13.2vw, 60px);
+  font-size: clamp(44px, 13.2vw, 50px);
   line-height: 0.98;
   font-weight: 400;
   background: var(--gold-gradient);
