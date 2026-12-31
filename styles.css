@@ -336,7 +336,7 @@ a {
   background: var(--gold-gradient-hover);
 }
 
-/* Área central */
+/* Área central: aproxima hero e cards sem esticar até as pontas */
 .invite__stage {
   position: relative;
   z-index: 2;
@@ -344,18 +344,19 @@ a {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(10px, 1.8dvh, 18px);
-  padding: clamp(6px, 1.2dvh, 14px) 14px clamp(8px, 1.4dvh, 14px);
+  justify-content: flex-end;
+  gap: clamp(6px, 1.2dvh, 12px);
+  padding: clamp(32px, 5.5dvh, 48px) 14px clamp(6px, 1dvh, 10px);
   overflow: hidden;
 }
 
-/* Hero */
+/* Hero: desce o texto para ficar dentro do arco das conchas */
 .hero {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 0 6px;
+  padding: 0 18px;
+  margin-bottom: clamp(2px, 0.6dvh, 6px);
 }
 
 .hero__eyebrow {
@@ -368,9 +369,9 @@ a {
 }
 
 .hero__script {
-  margin: clamp(1px, 0.5dvh, 6px) 0 0;
+  margin: clamp(1px, 0.4dvh, 4px) 0 0;
   font-family: var(--font-script);
-  font-size: clamp(44px, 13.2vw, 50px);
+  font-size: clamp(34px, 10.5vw, 42px);
   line-height: 0.98;
   font-weight: 400;
   background: var(--gold-gradient);
@@ -427,8 +428,8 @@ a {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 2.2dvh, 22px);
-  margin-bottom: clamp(6px, 1.2dvh, 14px);
+  gap: clamp(6px, 1.1dvh, 10px);
+  margin-bottom: 0;
 }
 
 .glass-card {
@@ -547,8 +548,8 @@ a {
   position: relative;
   z-index: 4;
   flex-shrink: 0;
-  margin-top: clamp(4px, 0.8dvh, 10px);
-  padding: clamp(6px, 1dvh, 10px) 14px max(10px, env(safe-area-inset-bottom));
+  margin-top: 2px;
+  padding: 2px 14px max(6px, env(safe-area-inset-bottom));
   text-align: center;
 }
 
