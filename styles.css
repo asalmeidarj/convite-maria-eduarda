@@ -30,6 +30,9 @@
   --radius-card: 16px;
   --radius-pill: 999px;
   --radius-btn: 10px;
+
+  /* Margem segura abaixo dos arcos de conchas */
+  --arch-clearance: clamp(64px, 11.5dvh, 96px);
 }
 
 *,
@@ -205,7 +208,7 @@ a {
   background-repeat: no-repeat;
 }
 
-/* Ornamentos decorativos (PNGs transparentes: sem mix-blend-mode para evitar falha no Safari) */
+/* Ornamentos decorativos */
 .ornament {
   position: absolute;
   top: 0;
@@ -213,6 +216,7 @@ a {
   display: block;
   pointer-events: none;
   width: clamp(112px, 31vw, 152px);
+  max-height: clamp(118px, 19dvh, 168px);
   height: auto;
   object-fit: contain;
   opacity: 0.94;
@@ -231,7 +235,6 @@ a {
   margin: 0 auto;
   pointer-events: none;
   object-fit: contain;
-  /* Se algum .jpg sumir no iPhone, remova mix-blend-mode: screen aqui */
   mix-blend-mode: screen;
 }
 
@@ -336,7 +339,7 @@ a {
   background: var(--gold-gradient-hover);
 }
 
-/* Área central: aproxima hero e cards sem esticar até as pontas */
+/* Área central: sempre abaixo do arco e redistribuída em telas altas */
 .invite__stage {
   position: relative;
   z-index: 2;
@@ -344,19 +347,18 @@ a {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: clamp(6px, 1.2dvh, 12px);
-  padding: clamp(32px, 5.5dvh, 48px) 14px clamp(6px, 1dvh, 10px);
+  justify-content: space-evenly;
+  gap: clamp(8px, 1.5dvh, 18px);
+  padding: var(--arch-clearance) 14px clamp(6px, 1.2dvh, 14px);
   overflow: hidden;
 }
 
-/* Hero: desce o texto para ficar dentro do arco das conchas */
+/* Hero */
 .hero {
   position: relative;
   z-index: 2;
   text-align: center;
   padding: 0 18px;
-  margin-bottom: clamp(2px, 0.6dvh, 6px);
 }
 
 .hero__eyebrow {
@@ -428,7 +430,7 @@ a {
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: clamp(6px, 1.1dvh, 10px);
+  gap: clamp(8px, 1.5dvh, 18px);
   margin-bottom: 0;
 }
 
@@ -549,7 +551,7 @@ a {
   z-index: 4;
   flex-shrink: 0;
   margin-top: 2px;
-  padding: 2px 14px max(6px, env(safe-area-inset-bottom));
+  padding: 2px 14px max(8px, env(safe-area-inset-bottom));
   text-align: center;
 }
 
@@ -575,6 +577,27 @@ a {
 .footer-links a:hover,
 .footer-links button:hover {
   text-decoration: underline;
+}
+
+/* Telas compridas (ex.: iPhone Pro Max / 19.5:9 / >= 820px de altura) */
+@media (min-height: 820px) {
+  :root {
+    --arch-clearance: clamp(72px, 9.5dvh, 92px);
+  }
+
+  .invite__stage {
+    justify-content: space-between;
+    gap: clamp(14px, 2.2dvh, 26px);
+    padding-bottom: clamp(10px, 1.8dvh, 20px);
+  }
+
+  .cards-stack {
+    gap: clamp(14px, 2.2dvh, 24px);
+  }
+
+  .glass-card {
+    padding: clamp(14px, 2dvh, 20px) clamp(14px, 3.6vw, 20px);
+  }
 }
 
 /* Gaveta & Modal RSVP */
