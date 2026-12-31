@@ -137,6 +137,7 @@ a {
   border-radius: var(--radius-pill);
   border: 1px solid rgba(243, 223, 173, 0.45);
   background: rgba(7, 20, 38, 0.75);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--text-light);
   font-family: var(--font-sans);
@@ -178,6 +179,7 @@ a {
    ========================= */
 .invite {
   position: relative;
+  isolation: isolate;
   width: 100%;
   max-width: 440px;
   height: 100dvh;
@@ -203,17 +205,17 @@ a {
   background-repeat: no-repeat;
 }
 
-/* Ornamentos decorativos */
+/* Ornamentos decorativos (PNGs transparentes: sem mix-blend-mode para evitar falha no Safari) */
 .ornament {
   position: absolute;
   top: 0;
   z-index: 1;
+  display: block;
   pointer-events: none;
   width: clamp(112px, 31vw, 152px);
   height: auto;
   object-fit: contain;
-  mix-blend-mode: screen;
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 .ornament--top-left {
@@ -229,26 +231,26 @@ a {
   margin: 0 auto;
   pointer-events: none;
   object-fit: contain;
-  /* Mantenha mix-blend-mode: screen apenas se o .jpg tiver fundo preto e não sumir no iPhone */
+  /* Se algum .jpg sumir no iPhone, remova mix-blend-mode: screen aqui */
   mix-blend-mode: screen;
 }
 
 .divider-img--top {
   width: clamp(120px, 38vw, 175px);
   height: auto;
-  margin-top: clamp(2px, 0.7vh, 6px);
+  margin-top: clamp(2px, 0.7dvh, 6px);
 }
 
 .divider-img--down {
   width: clamp(115px, 35vw, 160px);
   height: auto;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 /* Top bar */
 .topbar {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -342,12 +344,16 @@ a {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  padding: 4px 14px 6px;
+  justify-content: space-between;
+  gap: clamp(10px, 1.8dvh, 18px);
+  padding: clamp(6px, 1.2dvh, 14px) 14px clamp(8px, 1.4dvh, 14px);
+  overflow: hidden;
 }
 
 /* Hero */
 .hero {
+  position: relative;
+  z-index: 2;
   text-align: center;
   padding: 0 6px;
 }
@@ -362,7 +368,7 @@ a {
 }
 
 .hero__script {
-  margin: clamp(1px, 0.5vh, 6px) 0 0;
+  margin: clamp(1px, 0.5dvh, 6px) 0 0;
   font-family: var(--font-script);
   font-size: clamp(44px, 13.2vw, 50px);
   line-height: 0.98;
@@ -385,7 +391,7 @@ a {
 }
 
 .hero__date {
-  margin: clamp(6px, 1vh, 10px) 0 0;
+  margin: clamp(6px, 1dvh, 10px) 0 0;
   font-family: var(--font-serif);
   font-size: clamp(16px, 4.6vw, 20px);
   font-weight: 700;
@@ -406,7 +412,7 @@ a {
 }
 
 .hero__quote {
-  margin: clamp(5px, 0.9vh, 9px) auto 0;
+  margin: clamp(5px, 0.9dvh, 9px) auto 0;
   max-width: 34ch;
   font-family: var(--font-serif);
   font-style: italic;
@@ -417,9 +423,12 @@ a {
 
 /* Cards reutilizáveis */
 .cards-stack {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 1.4vh, 13px);
+  gap: clamp(12px, 2.2dvh, 22px);
+  margin-bottom: clamp(6px, 1.2dvh, 14px);
 }
 
 .glass-card {
@@ -427,14 +436,15 @@ a {
   border-radius: var(--radius-card);
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   box-shadow: var(--glass-shadow);
-  padding: clamp(10px, 1.6vh, 16px) clamp(12px, 3.5vw, 18px);
+  padding: clamp(10px, 1.6dvh, 16px) clamp(12px, 3.5vw, 18px);
   text-align: center;
 }
 
 .glass-card__title {
-  margin: 0 0 clamp(6px, 1vh, 10px);
+  margin: 0 0 clamp(6px, 1dvh, 10px);
   font-family: var(--font-serif);
   font-size: clamp(16px, 4.5vw, 20px);
   font-weight: 600;
@@ -448,7 +458,7 @@ a {
   justify-content: center;
   gap: 10px;
   text-align: left;
-  margin-bottom: clamp(8px, 1.2vh, 12px);
+  margin-bottom: clamp(8px, 1.2dvh, 12px);
 }
 
 .card-celebration__icon {
@@ -456,7 +466,6 @@ a {
   height: clamp(24px, 6.5vw, 30px);
   object-fit: contain;
   flex-shrink: 0;
-  mix-blend-mode: screen;
 }
 
 .card-celebration__info {
@@ -475,7 +484,7 @@ a {
 }
 
 .card-rsvp__subtitle {
-  margin: 0 0 clamp(8px, 1.2vh, 12px);
+  margin: 0 0 clamp(8px, 1.2dvh, 12px);
   font-size: clamp(11px, 3vw, 12.5px);
   color: var(--text-muted);
 }
@@ -487,7 +496,7 @@ a {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: clamp(36px, 5.2vh, 44px);
+  min-height: clamp(36px, 5.2dvh, 44px);
   padding: 6px 14px;
   border-radius: var(--radius-btn);
   font-size: clamp(11.5px, 3.2vw, 13px);
@@ -519,7 +528,7 @@ a {
 }
 
 .countdown-badge {
-  margin: clamp(8px, 1.2vh, 12px) auto 0;
+  margin: clamp(8px, 1.2dvh, 12px) auto 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -536,9 +545,10 @@ a {
 /* Rodapé compacto */
 .invite-footer {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   flex-shrink: 0;
-  padding: 2px 14px max(8px, env(safe-area-inset-bottom));
+  margin-top: clamp(4px, 0.8dvh, 10px);
+  padding: clamp(6px, 1dvh, 10px) 14px max(10px, env(safe-area-inset-bottom));
   text-align: center;
 }
 
@@ -575,6 +585,7 @@ a {
   place-items: center;
   padding: 16px;
   background: rgba(3, 10, 20, 0.78);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
 
